@@ -2,7 +2,7 @@
   "id": "paseo-shared-session",
   "name": "Shared Sessions",
   "description": "Share live Codex sessions across Paseo, Codex Desktop, and terminal Codex CLI with seamless handoff.",
-  "media": [],
+  "media": ["assets/screenshot.png"],
   "translations": {
     "zh-CN": {
       "name": "共享会话",
