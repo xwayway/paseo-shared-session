@@ -1,0 +1,69 @@
+{
+  "name": "paseo-shared-session",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Share live Codex sessions across Paseo, Codex Desktop, and terminal Codex CLI with seamless handoff.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xwayway/paseo-shared-session.git"
+  },
+  "homepage": "https://github.com/xwayway/paseo-shared-session#readme",
+  "bugs": {
+    "url": "https://github.com/xwayway/paseo-shared-session/issues"
+  },
+  "keywords": [
+    "paseo-plugin",
+    "paseo",
+    "codex",
+    "codex-cli",
+    "session-sharing"
+  ],
+  "bin": {
+    "paseo-shared-codex": "./bin/paseo-shared-codex.mjs"
+  },
+  "files": [
+    "README.md",
+    "ROADMAP.md",
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "index.client.ts",
+    "index.client.tsx",
+    "index.server.ts",
+    "index.server.tsx",
+    "bin/",
+    "client/",
+    "server/",
+    "shared/",
+    "scripts/"
+  ],
+  "scripts": {
+    "build:bridge": "node scripts/build-bridge.mjs",
+    "build:cli-launcher": "node scripts/build-cli-launcher.mjs",
+    "codex:shared": "node server/adapters/codex/generated/cli-launcher.mjs",
+    "disconnect:codex": "node scripts/disconnect-codex-discovery.mjs",
+    "install:desktop": "node scripts/install-desktop-integration.mjs",
+    "stage:desktop": "node scripts/install-desktop-integration.mjs --prepare-only",
+    "uninstall:desktop": "node scripts/uninstall-desktop-integration.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run build:bridge && npm run build:cli-launcher && npm run typecheck && npm run verify:core && npm run verify:provider-registry && npm run verify:codex-adapter",
+    "verify:codex-adapter": "node scripts/verify-codex-adapter.mjs",
+    "verify:provider-registry": "node scripts/verify-provider-registry.mjs",
+    "verify:core": "node scripts/verify-core.mjs",
+    "verify:cli-adapter": "node scripts/verify-cli-adapter.mjs",
+    "verify:codex-discovery": "node scripts/verify-codex-discovery.mjs",
+    "verify:multiclient": "node scripts/verify-multiclient.mjs"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.22.4",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/node": "^20.9.0",
+    "@types/react": "~19.2.0",
+    "esbuild": "^0.28.2",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "typescript": "^5.9.3",
+    "ws": "^8.23.2",
+    "zod": "^4.4.3"
+  }
+}

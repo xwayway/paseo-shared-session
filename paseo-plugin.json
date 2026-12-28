@@ -1,0 +1,15 @@
+{
+  "id": "paseo-shared-session",
+  "name": "Shared Sessions",
+  "description": "Share live Codex sessions across Paseo, Codex Desktop, and terminal Codex CLI with seamless handoff.",
+  "media": [],
+  "translations": {
+    "zh-CN": {
+      "name": "共享会话",
+      "description": "让 Paseo、Codex Desktop 和终端 Codex CLI 共享同一个实时 Codex 会话，支持任意一端创建、查看和无缝接力。"
+    }
+  },
+  "requirements": {
+    "paseo": ">=0.22.4"
+  }
+}
